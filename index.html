@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c211e">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ponto">
+<title>Ponto da equipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: faixa escura com as marcas no topo; no celular uma coluna com barra de ação fixa; no notebook, formulário à esquerda e a planilha do dia à direita. */
+:root{
+  --bg:#e9e9e5; --surface:#fbfbf9; --ink:#171a18; --muted:#5b615c; --line:#cfd0c9;
+  --accent:#1d6b48; --accent-ink:#ffffff; --accent-soft:#dfece4; --wood:#b0793a; --head:#1c211e; --head-ink:#e9ebe6;
+  --warn:#8a5200; --warn-soft:#f6e8cf; --bad:#a8231b; --bad-soft:#f8dedb;
+  --font:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif; --cond:'Barlow Condensed','Barlow',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111412; --surface:#1a1e1b; --ink:#e9ebe6; --muted:#98a099; --line:#333a35;
+  --accent:#58bd88; --accent-ink:#0d1a12; --accent-soft:#1f3328; --head:#0b0e0c;
+  --warn:#e5b25c; --warn-soft:#33290f; --bad:#f0857c; --bad-soft:#3a1e1b; color-scheme:dark;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--font);padding-bottom:96px}
+@media (min-width:900px){body{padding-bottom:32px}}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.brandbar{background:var(--head);color:var(--head-ink);border-bottom:3px solid var(--wood)}
+.brandbar .wrap{display:flex;align-items:center;gap:12px;height:34px;font:600 12px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase}
+.brandbar i{width:1px;height:12px;background:currentColor;opacity:.45}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 0 12px}
+h1{font:600 32px/1.05 var(--cond);letter-spacing:.01em;margin:0;text-wrap:balance}
+.sub{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.dot.ok{background:var(--accent)} .dot.err{background:var(--bad)}
+.tools{display:flex;gap:8px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:6px;height:38px;padding:0 14px;font-size:14px;font-weight:500}
+.ghost:hover{background:var(--surface)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;height:44px;padding:0 18px;font:600 17px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--wood)}
+.banner{border-radius:6px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.banner.warn{background:var(--warn-soft);color:var(--warn)}
+.banner.bad{background:var(--bad-soft);color:var(--bad)}
+.banner.ok{background:var(--accent-soft);color:var(--accent)}
+.cols{display:grid;grid-template-columns:1fr;column-gap:20px}
+@media (min-width:900px){.cols{grid-template-columns:minmax(380px,440px) 1fr;align-items:start}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+.step h2{font:600 15px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=date],input[type=time],input[type=text],input[type=password],select{background:var(--bg);border:1px solid var(--line);border-radius:6px;height:46px;padding:0 12px;min-width:0;width:100%}
+input[type=time]{font-family:var(--mono)}
+.daylabel{font-family:var(--mono);font-size:14px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:5px 10px}
+.daylabel.weekend{background:var(--warn-soft);color:var(--warn)}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:6px;height:42px;padding:0 16px;font-size:15px;font-weight:500}
+.pill:hover{border-color:var(--muted)}
+.pill[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--head-ink);box-shadow:inset 0 -3px 0 var(--wood)}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.mini{background:none;border:0;color:var(--accent);font:500 13px/1 var(--font);padding:4px 2px;text-transform:none;letter-spacing:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field .in{display:flex;gap:6px}
+.now{flex:none;width:64px;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:13px;font-weight:500}
+.hint{font-size:13px;color:var(--muted);margin:12px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.barin{display:flex;align-items:center;gap:12px;max-width:1120px;margin:0 auto}
+@media (min-width:900px){.bar{position:static;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:12px}}
+.bar .txt{flex:1;font-size:14px;color:var(--muted);min-width:0}
+.bar .txt b{color:var(--ink);font-weight:600}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;height:48px;padding:0 22px;font:600 18px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.tablewrap{overflow-x:auto;margin:0 -4px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 13px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (min-width:900px){table{font-size:15px}td.t{font-size:14px}}
+td.t{font-family:var(--mono);font-size:13px}
+td.empty{color:var(--muted)}
+td.late{color:var(--warn);font-weight:500}
+td.falt{color:var(--bad);font-weight:500}
+tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.empty-msg{color:var(--muted);font-size:14px}
+.tips{max-width:760px}
+.tips details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.tips summary{cursor:pointer;list-style:none;padding:14px 16px;font:600 18px/1.2 var(--cond);letter-spacing:.03em;display:flex;justify-content:space-between;gap:12px}
+.tips summary::-webkit-details-marker{display:none}
+.tips summary::after{content:"+";color:var(--wood);font-size:22px;line-height:1}
+.tips details[open] summary::after{content:"–"}
+.tips .body{padding:0 16px 14px;color:var(--muted)}
+.tips .body p{margin:0 0 8px}
+.tips .body b{color:var(--ink)}
+.tips .lead{margin:0 0 14px;color:var(--muted)}
+.modalback{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.modal{background:var(--surface);width:100%;max-width:560px;border-radius:10px 10px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));max-height:88%;overflow:auto}
+@media (min-width:600px){.modalback{align-items:center}.modal{border-radius:10px}}
+.modal h3{margin:0 0 12px;font:600 22px/1.1 var(--cond)}
+.list{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:6px}
+.list li{background:var(--bg);border-radius:6px;padding:8px 12px;font-size:14px}
+.list li span.mono{font-family:var(--mono)}
+.list li.over{background:var(--warn-soft);color:var(--warn)}
+.list li.skip{background:var(--bad-soft);color:var(--bad)}
+.actions{display:flex;gap:8px;justify-content:flex-end}
+.actions .ghost{height:48px;padding:0 18px}
+.stack{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.stack label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="wrap"><span>RS Woodworker</span><i></i><span>Marcenaria Connect</span></div></div>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Ponto da equipe</h1>
+      <div class="sub"><span class="dot" id="dot"></span><span id="status">Conectando à planilha…</span></div>
+    </div>
+    <div class="tools">
+      <button class="ghost" id="reload" type="button">Atualizar</button>
+      <button class="ghost" id="config" type="button">Ajustes</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button class="tab" role="tab" type="button" data-view="lancar" aria-selected="true">Lançar</button>
+    <button class="tab" role="tab" type="button" data-view="dicas" aria-selected="false">Dicas</button>
+  </nav>
+
+  <div id="banners"></div>
+
+  <main id="view-lancar">
+  <div class="cols"><div class="colL">
+    <section class="step" aria-labelledby="h-quando">
+      <h2 id="h-quando">Quando</h2>
+      <div class="row">
+        <input type="date" id="date" style="max-width:190px" aria-label="Data">
+        <button class="pill" type="button" id="today" aria-pressed="false">Hoje</button>
+        <button class="pill" type="button" id="yesterday" aria-pressed="false">Ontem</button>
+        <span class="daylabel" id="daylabel"></span>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="h-quem">
+      <h2 id="h-quem"><span>Quem</span>
+        <span><button class="mini" type="button" id="all">Todos</button> · <button class="mini" type="button" id="none">Ninguém</button></span></h2>
+      <div class="row" id="chips"><span class="empty-msg">Carregando nomes da planilha…</span></div>
+    </section>
+
+    <section class="step" aria-labelledby="h-o-que">
+      <h2 id="h-o-que">Lançamento</h2>
+      <div class="row" role="group" aria-label="Tipo de lançamento" style="margin-bottom:12px">
+        <button class="pill" type="button" data-mode="lancar" aria-pressed="true">Lançar horários</button>
+        <button class="pill" type="button" data-mode="faltou" aria-pressed="false">Faltou</button>
+        <button class="pill" type="button" data-mode="limpar" aria-pressed="false">Limpar</button>
+      </div>
+      <div class="grid" id="fields">
+        <div class="field"><label for="f-galpao">Chegada no galpão</label>
+          <div class="in"><input type="time" id="f-galpao"><button class="now" type="button" data-now="f-galpao">Agora</button></div></div>
+        <div class="field"><label for="f-chegada">Chegada no cliente</label>
+          <div class="in"><input type="time" id="f-chegada"><button class="now" type="button" data-now="f-chegada">Agora</button></div></div>
+        <div class="field"><label for="f-cliente">Cliente</label>
+          <input type="text" id="f-cliente" list="clientes" autocomplete="off" placeholder="Nome do cliente"><datalist id="clientes"></datalist></div>
+        <div class="field"><label for="f-saida">Horário de saída</label>
+          <div class="in"><input type="time" id="f-saida"><button class="now" type="button" data-now="f-saida">Agora</button></div></div>
+      </div>
+      <div id="clear-opts" class="row" hidden>
+        <label class="pill chk"><input type="checkbox" id="c-galpao" checked> Galpão</label>
+        <label class="pill chk"><input type="checkbox" id="c-chegada" checked> Chegada no cliente</label>
+        <label class="pill chk"><input type="checkbox" id="c-cliente" checked> Cliente</label>
+        <label class="pill chk"><input type="checkbox" id="c-saida" checked> Saída</label>
+      </div>
+      <p class="hint" id="hint3">Campo vazio não altera a planilha. Preencha só o que quer lançar agora.</p>
+    </section>
+
+    <div class="bar"><div class="barin">
+      <div class="txt" id="summary">Escolha nomes e preencha um horário.</div>
+      <button class="primary" type="button" id="go" disabled>Conferir</button>
+    </div></div>
+  </div>
+
+  <div class="colR">
+    <section class="step" aria-labelledby="h-dia">
+      <h2 id="h-dia"><span id="dia-title">Planilha no dia</span></h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Nome</th><th>Galpão</th><th>Chegada</th><th>Cliente</th><th>Saída</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="5" class="empty-msg">Sem dados ainda.</td></tr></tbody>
+      </table></div>
+    </section>
+  </div></div>
+  </main>
+
+  <main id="view-dicas" class="tips" hidden>
+    <p class="lead">Em dúvida? Toque em um tema. Tudo que você lança vai direto para a planilha de frequência.</p>
+
+    <details open><summary>Lançar o horário de todo mundo</summary><div class="body">
+      <p>1. Em <b>Quando</b>, confira a data (o app abre em Hoje).</p>
+      <p>2. Em <b>Quem</b>, toque em <b>Todos</b>.</p>
+      <p>3. Em <b>Lançamento</b>, preencha o horário. Toque em <b>Agora</b> para usar a hora do relógio.</p>
+      <p>4. Toque em <b>Conferir</b>, veja o resumo e confirme em <b>Lançar na planilha</b>.</p>
+    </div></details>
+
+    <details><summary>Lançar só para uma pessoa ou algumas</summary><div class="body">
+      <p>Em <b>Quem</b>, toque só nos nomes que quer. Os nomes marcados ficam escuros. Toque de novo para desmarcar.</p>
+      <p>Exemplo: lance 8:00 para todos de manhã. Quando alguém chegar depois, marque só o nome dele e lance o horário dele.</p>
+    </div></details>
+
+    <details><summary>O que cada campo faz</summary><div class="body">
+      <p><b>Chegada no galpão:</b> hora em que a pessoa chegou na oficina.</p>
+      <p><b>Chegada no cliente:</b> hora em que chegou na casa ou obra do cliente.</p>
+      <p><b>Cliente:</b> nome do cliente do dia. Os nomes já usados aparecem como sugestão.</p>
+      <p><b>Horário de saída:</b> hora em que a pessoa foi embora.</p>
+      <p>Campo vazio não mexe na planilha, então lance só o que aconteceu.</p>
+    </div></details>
+
+    <details><summary>Alguém foi direto para o cliente</summary><div class="body">
+      <p>Marque o nome, deixe o galpão vazio e preencha só <b>Chegada no cliente</b> e <b>Cliente</b>.</p>
+    </div></details>
+
+    <details><summary>Alguém faltou</summary><div class="body">
+      <p>Marque o nome, toque em <b>Faltou</b> e depois em <b>Conferir</b>. O app escreve "Faltou" na chegada no galpão daquele dia.</p>
+    </div></details>
+
+    <details><summary>Lancei errado, como corrijo?</summary><div class="body">
+      <p>Para trocar um horário, é só lançar de novo: o novo valor substitui o antigo. O resumo mostra em laranja o que vai ser trocado.</p>
+      <p>Para apagar, toque em <b>Limpar</b>, marque os campos que quer apagar, escolha os nomes e confirme.</p>
+    </div></details>
+
+    <details><summary>Lançar um dia que já passou</summary><div class="body">
+      <p>Em <b>Quando</b>, toque em <b>Ontem</b> ou escolha a data no calendário. A tabela ao lado mostra o que já está na planilha naquele dia.</p>
+    </div></details>
+
+    <details><summary>As cores da tabela</summary><div class="body">
+      <p><b>Laranja:</b> chegada no galpão depois das 8:00.</p>
+      <p><b>Vermelho:</b> faltou ou não chegou.</p>
+      <p><b>Barra verde ao lado do nome:</b> pessoa marcada para o lançamento.</p>
+    </div></details>
+
+    <details><summary>Adicionar uma pessoa nova</summary><div class="body">
+      <p>Em <b>Quem</b>, toque em <b>+ Pessoa</b>, digite o nome e confirme. O app cria um bloco novo na planilha, no mesmo formato dos outros.</p>
+    </div></details>
+
+    <details><summary>Começou um mês novo</summary><div class="body">
+      <p>Na planilha, copie a aba do mês anterior e dê um nome novo (por exemplo, Janeiro). Depois, em <b>Ajustes</b>, escolha essa aba. O app avisa se a data não combina com o mês da aba.</p>
+    </div></details>
+
+    <details><summary>Dia 31 não aparece</summary><div class="body">
+      <p>Se o mês tem menos de 31 dias, o dia 31 não existe na planilha, e o app avisa antes de lançar. Nos meses de 31 dias, ele já existe.</p>
+    </div></details>
+
+    <details><summary>Deixar o app na tela do celular</summary><div class="body">
+      <p><b>iPhone (Safari):</b> toque em Compartilhar e em "Adicionar à Tela de Início".</p>
+      <p><b>Android (Chrome):</b> toque nos três pontinhos e em "Adicionar à tela inicial".</p>
+    </div></details>
+
+    <details><summary>Deu erro ou não carrega</summary><div class="body">
+      <p>Toque em <b>Atualizar</b>. Se continuar, abra <b>Ajustes</b> e confira o link e a senha. Senha incorreta é o motivo mais comum.</p>
+      <p>Se a tabela estiver vazia, confira se a aba escolhida em Ajustes é a do mês certo.</p>
+    </div></details>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+
+<script>
+'use strict';
+/* Preencha aqui se quiser que o app já abra ligado. Senão, o app pede em Ajustes na primeira vez. */
+const CONFIG={url:'https://script.google.com/macros/s/AKfycbwb1A9_LcXh2doV7YdkEING01wtHHbLlGdBbphJmD1bfFkuOaWhgsAJ_ISvZbNphTUQxw/exec',key:''};
+
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const WEEK=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const FIELDS=[
+  {k:'galpao',  label:'Galpão',            off:2, type:'time'},
+  {k:'chegada', label:'Chegada no cliente',off:3, type:'time'},
+  {k:'cliente', label:'Cliente',           off:1, type:'text'},
+  {k:'saida',   label:'Saída',             off:4, type:'time'}
+];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const S={
+  url:store.get('ponto.url',CONFIG.url), key:store.get('ponto.key',CONFIG.key), tab:store.get('ponto.tab',''),
+  title:'', sheets:[], grid:[], blocks:[],
+  selected:new Set(), loaded:false, busy:false, err:null, mode:'lancar',
+  clients:store.get('ponto.clients',[])
+};
+
+/* ---------- utilidades ---------- */
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(k==='class')e.className=v; else if(k==='text')e.textContent=v;
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),v); else e.setAttribute(k,v);
+  }
+  for(const c of kids.flat()){ if(c==null)continue; e.append(c.nodeType?c:document.createTextNode(String(c))); }
+  return e;
+}
+const pad=n=>String(n).padStart(2,'0');
+function isoOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function normT(s){return String(s||'').trim().replace(/^0(?=\d:)/,'')}
+function frac(hhmm){const [a,b]=hhmm.split(':').map(Number);return (a*60+b)/1440}
+function cell(r,c){const row=S.grid[r];return row&&row[c]!=null?String(row[c]).trim():''}
+function dayOf(){const v=$('date').value;return v?parseInt(v.slice(8,10),10):null}
+function monthOf(){const v=$('date').value;return v?parseInt(v.slice(5,7),10)-1:null}
+function errText(e){
+  const c=e&&e.code;
+  if(c==='no_config')return 'Falta ligar o app à planilha. Abra Ajustes e cole o link do script e a senha.';
+  if(c==='unauthorized')return 'Senha incorreta. Confira em Ajustes.';
+  if(c==='network')return 'Não consegui chegar na planilha. Confira a internet e o link em Ajustes.';
+  if(c==='tool_error')return 'A planilha recusou a operação: '+String(e.message||'').slice(0,160);
+  return 'Algo deu errado ('+(c||'erro')+'). Toque em Atualizar.';
+}
+
+/* ---------- ligação com a planilha (Apps Script) ---------- */
+async function api(action,payload){
+  if(!S.url||!S.key)throw {code:'no_config'};
+  let res;
+  try{
+    res=await fetch(S.url,{method:'POST',redirect:'follow',body:JSON.stringify(Object.assign({key:S.key,action,tab:S.tab},payload||{}))});
+  }catch(e){throw {code:'network'}}
+  let j;
+  try{j=await res.json()}catch(e){throw {code:'network'}}
+  if(!j.ok)throw {code:j.error==='unauthorized'?'unauthorized':'tool_error',message:j.error};
+  return j;
+}
+
+/* ---------- leitura ---------- */
+function detectBlocks(){
+  const blocks=[];
+  for(let r=1;r<S.grid.length;r++){
+    for(let c=0;c<15;c++){
+      if(cell(r,c)==='Dia'&&/^cliente$/i.test(cell(r,c+1))){
+        const days={};let rr=r+1,n=0;
+        while(true){
+          const m=cell(rr,c).match(/^Dia\s*(\d+)$/i);
+          if(!m)break; days[parseInt(m[1],10)]=rr; rr++; n++;
+        }
+        blocks.push({id:(r-1)+':'+c,name:cell(r-1,c),col:c,nameRow:r-1,headerRow:r,days,count:n});
+      }
+    }
+  }
+  blocks.sort((a,b)=>a.nameRow-b.nameRow||a.col-b.col);
+  S.blocks=blocks;
+}
+async function load(){
+  S.busy=true;S.err=null;paintStatus();
+  try{
+    const r=await api('read');
+    S.title=r.title||'';
+    S.sheets=(r.sheets||[]).map(t=>({title:t}));
+    S.tab=r.tab;store.set('ponto.tab',S.tab);
+    S.grid=r.values||[];
+    detectBlocks();
+    const known=new Set(S.blocks.map(b=>b.id));
+    [...S.selected].forEach(x=>{if(!known.has(x))S.selected.delete(x)});
+    S.loaded=true;
+  }catch(e){S.err=e;S.loaded=false}
+  S.busy=false;paintAll();
+}
+
+/* ---------- escrita ---------- */
+function buildPlan(){
+  const day=dayOf();
+  const vals={};
+  const clear=S.mode==='limpar';
+  const fl=S.mode==='faltou'?[{...FIELDS[0],type:'text'}]:FIELDS;
+  if(S.mode==='faltou')vals.galpao='Faltou';
+  else if(clear){for(const f of FIELDS){if($('c-'+f.k).checked)vals[f.k]=''}}
+  else{for(const f of FIELDS){const v=$('f-'+f.k).value.trim();if(v)vals[f.k]=v}}
+  const items=[],skipped=[];
+  for(const b of S.blocks){
+    if(!S.selected.has(b.id))continue;
+    const row=b.days[day];
+    if(row==null){skipped.push(b);continue}
+    for(const f of fl){
+      if(vals[f.k]==null)continue;
+      const existing=cell(row,b.col+f.off);
+      if(clear&&!existing)continue;
+      const same=clear?false:(f.type==='time'?normT(existing)===normT(vals[f.k]):existing===vals[f.k]);
+      items.push({b,row,f,val:vals[f.k],existing,same,clear});
+    }
+  }
+  return {items,skipped,vals};
+}
+function toCell(it){
+  const c=it.b.col+it.f.off;
+  if(it.clear)return {r:it.row,c,kind:'clear'};
+  if(it.f.type==='time')return {r:it.row,c,kind:'time',v:frac(it.val)};
+  return {r:it.row,c,kind:'text',v:it.val};
+}
+async function commit(plan){
+  S.busy=true;paintStatus();
+  try{
+    await api('write',{cells:plan.items.map(toCell)});
+    if(plan.vals.cliente){
+      S.clients=[plan.vals.cliente,...S.clients.filter(x=>x!==plan.vals.cliente)].slice(0,20);
+      store.set('ponto.clients',S.clients);paintClients();
+    }
+    FIELDS.forEach(f=>{$('f-'+f.k).value=''});
+    closeModal();
+    await load();
+    banner('ok','Lançado na planilha: '+new Set(plan.items.map(i=>i.b.name)).size+' pessoa(s) no dia '+pad(dayOf())+'.');
+  }catch(e){
+    S.busy=false;closeModal();banner('bad',errText(e));paintAll();
+  }
+}
+
+/* ---------- novo bloco de pessoa ---------- */
+function findSlot(){
+  const rows=new Set([0,34,68]);S.blocks.forEach(b=>rows.add(b.nameRow));
+  const taken=new Set(S.blocks.map(b=>b.id));
+  for(const r of [...rows].sort((a,b)=>a-b)){
+    for(const c of [0,5,10]){
+      if(taken.has(r+':'+c))continue;
+      if(cell(r,c)===''&&cell(r+1,c)==='')return {r,c};
+    }
+  }
+  return null;
+}
+async function createBlock(name){
+  const src=S.blocks[0],slot=findSlot();
+  if(!src||!slot)throw {code:'tool_error',message:'sem espaço livre na planilha'};
+  await api('block',{name,src:{r:src.nameRow,c:src.col},dst:{r:slot.r,c:slot.c},days:src.count||31});
+}
+
+/* ---------- pintura ---------- */
+function banner(kind,text){
+  const el=h('div',{class:'banner '+kind,role:kind==='bad'?'alert':'status'},text);
+  $('banners').prepend(el);
+  if(kind==='ok')setTimeout(()=>el.remove(),6000);
+}
+function paintStatus(){
+  const dot=$('dot'),st=$('status');
+  dot.className='dot';
+  if(S.busy){st.textContent='Falando com a planilha…';return}
+  if(S.err){dot.classList.add('err');st.textContent='Sem conexão com a planilha';return}
+  if(S.loaded){dot.classList.add('ok');st.textContent=(S.title||'Planilha')+' · aba '+S.tab;return}
+  st.textContent='Conectando à planilha…';
+}
+function paintBanners(){
+  const box=$('banners');
+  box.querySelectorAll('[data-sys]').forEach(e=>e.remove());
+  if(S.err){box.prepend(h('div',{class:'banner bad','data-sys':'1',role:'alert'},errText(S.err)))}
+  const m=monthOf(),t=(S.title+' '+S.tab).toLowerCase();
+  const found=MESES.map((n,i)=>t.includes(n)?i:-1).filter(i=>i>=0);
+  if(S.loaded&&found.length&&m!=null&&!found.includes(m)){
+    box.prepend(h('div',{class:'banner warn','data-sys':'1'},'A planilha parece ser de '+MESES[found[0]]+' e a data escolhida é de '+MESES[m]+'. Confira antes de lançar.'));
+  }
+}
+function paintChips(){
+  const box=$('chips');box.textContent='';
+  if(!S.loaded){box.append(h('span',{class:'empty-msg'},S.err?'Não foi possível ler os nomes.':'Carregando nomes da planilha…'));return}
+  const named=S.blocks.filter(b=>b.name);
+  if(!named.length)box.append(h('span',{class:'empty-msg'},'Nenhum nome encontrado nas colunas da planilha.'));
+  for(const b of named){
+    box.append(h('button',{class:'pill',type:'button','aria-pressed':S.selected.has(b.id)?'true':'false',onclick:()=>{
+      S.selected.has(b.id)?S.selected.delete(b.id):S.selected.add(b.id);paintChips();paintSummary();paintTable();}},b.name));
+  }
+  box.append(h('button',{class:'pill',type:'button',style:'border-style:dashed',onclick:openAddPerson},'+ Pessoa'));
+}
+function paintSummary(){
+  const day=dayOf();
+  const nf=S.mode==='faltou'?1:S.mode==='limpar'?FIELDS.filter(f=>$('c-'+f.k).checked).length:FIELDS.filter(f=>$('f-'+f.k).value.trim()).length;
+  const np=S.selected.size;
+  const sum=$('summary'),go=$('go');
+  sum.textContent='';
+  if(!np||!nf){
+    sum.textContent=!np?'Escolha pelo menos um nome.':(S.mode==='limpar'?'Marque o que apagar.':'Preencha pelo menos um horário ou o cliente.');
+    go.disabled=true;return;
+  }
+  const what=S.mode==='faltou'?'faltou':S.mode==='limpar'?'apagar '+nf+(nf===1?' campo':' campos'):nf+(nf===1?' campo':' campos');
+  sum.append(h('b',{},np+(np===1?' pessoa':' pessoas')),' · '+what+' · dia '+(day!=null?pad(day):'?'));
+  go.disabled=!S.loaded||S.busy||day==null;
+}
+function paintTable(){
+  const day=dayOf(),tb=$('tbody');tb.textContent='';
+  $('dia-title').textContent=day!=null?'Planilha no dia '+pad(day):'Planilha no dia';
+  if(!S.loaded){tb.append(h('tr',{},h('td',{colspan:'5',class:'empty-msg'},'Sem dados ainda.')));return}
+  const isLate=s=>{const m=s.match(/^(\d{1,2}):(\d{2})$/);return !!m&&(+m[1]*60+ +m[2])>480};
+  const t=(v,late)=>!v?h('td',{class:'t empty'},'—'):h('td',{class:'t'+(/^(falt|n[ãa]o)/i.test(v)?' falt':(late&&isLate(v)?' late':''))},v);
+  for(const b of S.blocks){
+    if(!b.name)continue;
+    const row=b.days[day];
+    const tr=h('tr',{class:S.selected.has(b.id)?'sel':''});
+    tr.append(h('td',{},b.name));
+    if(row==null){tr.append(h('td',{colspan:'4',class:'empty'},'Dia fora da planilha'))}
+    else{
+      tr.append(t(cell(row,b.col+2),true),t(cell(row,b.col+3)),
+        cell(row,b.col+1)?h('td',{},cell(row,b.col+1)):h('td',{class:'empty'},'—'),t(cell(row,b.col+4)));
+    }
+    tb.append(tr);
+  }
+}
+function paintDay(){
+  const day=dayOf(),iso=$('date').value;let wd='';
+  if(iso&&day!=null){const dt=new Date(+iso.slice(0,4),+iso.slice(5,7)-1,day);wd=WEEK[dt.getDay()];$('daylabel').classList.toggle('weekend',dt.getDay()===0||dt.getDay()===6)}
+  $('daylabel').textContent=day!=null?'Dia '+pad(day)+(wd?' · '+wd:''):'Escolha a data';
+  $('today').setAttribute('aria-pressed',iso===isoOf(new Date())?'true':'false');
+  const y=new Date();y.setDate(y.getDate()-1);
+  $('yesterday').setAttribute('aria-pressed',iso===isoOf(y)?'true':'false');
+}
+function paintClients(){
+  const dl=$('clientes');dl.textContent='';
+  S.clients.forEach(c=>dl.append(h('option',{value:c})));
+}
+function paintAll(){paintStatus();paintBanners();paintDay();paintChips();paintSummary();paintTable()}
+
+/* ---------- janelas ---------- */
+function closeModal(){$('modal-root').textContent=''}
+function openModal(title,body,actions){
+  const root=$('modal-root');root.textContent='';
+  const back=h('div',{class:'modalback',onclick:e=>{if(e.target===back)closeModal()}},
+    h('div',{class:'modal',role:'dialog','aria-modal':'true','aria-label':title},
+      h('h3',{},title),body,h('div',{class:'actions'},actions)));
+  root.append(back);
+  const first=back.querySelector('button.primary')||back.querySelector('input');first&&first.focus();
+}
+function openReview(){
+  const plan=buildPlan(),day=dayOf();
+  const ul=h('ul',{class:'list'});
+  plan.skipped.forEach(b=>ul.append(h('li',{class:'skip'},b.name+': o dia '+pad(day)+' não existe na planilha, vai ficar de fora.')));
+  const byPerson=new Map();
+  plan.items.forEach(it=>{if(!byPerson.has(it.b.id))byPerson.set(it.b.id,[]);byPerson.get(it.b.id).push(it)});
+  for(const [,list] of byPerson){
+    const over=list.some(i=>i.existing&&!i.same);
+    const li=h('li',{class:over?'over':''},h('b',{},list[0].b.name),' · ');
+    list.forEach((i,ix)=>{
+      if(ix)li.append(' · ');
+      if(i.clear){li.append(i.f.label+' apaga ',h('span',{class:'mono'},i.existing));return}
+      li.append(i.f.label+' ',h('span',{class:'mono'},i.f.type==='time'?normT(i.val):i.val));
+      if(i.existing&&!i.same)li.append(' (troca '+i.existing+')');
+      else if(i.same)li.append(' (já estava assim)');
+    });
+    ul.append(li);
+  }
+  if(!plan.items.length){closeModal();banner('bad',S.mode==='limpar'?'Os campos escolhidos já estão vazios neste dia.':'Nada para lançar neste dia.');return}
+  const body=h('div',{},h('p',{class:'hint',style:'margin:0 0 12px'},'Dia '+pad(day)+' · aba '+S.tab),ul);
+  openModal('Conferir antes de lançar',body,[
+    h('button',{class:'ghost',type:'button',onclick:closeModal},'Voltar'),
+    h('button',{class:'primary',type:'button',onclick:()=>commit(plan)},'Lançar na planilha')]);
+}
+function openConfig(){
+  const urlIn=h('input',{type:'text',id:'cfg-url',value:S.url,autocomplete:'off',placeholder:'https://script.google.com/macros/s/…/exec'});
+  const keyIn=h('input',{type:'password',id:'cfg-key',value:S.key,autocomplete:'off',placeholder:'Senha da equipe'});
+  const tabSel=h('select',{id:'cfg-tab'});
+  (S.sheets.length?S.sheets:[{title:S.tab||'(conecte para escolher)'}]).forEach(s=>{
+    const o=h('option',{value:s.title},s.title);if(s.title===S.tab)o.selected=true;tabSel.append(o)});
+  const body=h('div',{class:'stack'},
+    h('div',{},h('label',{for:'cfg-url'},'Link do script'),urlIn),
+    h('div',{},h('label',{for:'cfg-key'},'Senha da equipe'),keyIn),
+    h('div',{},h('label',{for:'cfg-tab'},'Aba do mês'),tabSel),
+    h('p',{class:'hint',style:'margin:0'},'Em um mês novo, copie a aba na planilha e escolha a nova aqui. Os blocos de cada pessoa são achados sozinhos.'));
+  openModal('Ajustes',body,[
+    h('button',{class:'ghost',type:'button',onclick:closeModal},'Fechar'),
+    h('button',{class:'primary',type:'button',onclick:()=>{
+      S.url=urlIn.value.trim();S.key=keyIn.value;
+      store.set('ponto.url',S.url);store.set('ponto.key',S.key);
+      if(S.sheets.length)S.tab=tabSel.value;
+      closeModal();load();}},'Salvar')]);
+}
+function openAddPerson(){
+  const slot=S.loaded?findSlot():null;
+  const nameIn=h('input',{type:'text',id:'new-name',autocomplete:'off',placeholder:'Ex.: Daniele'});
+  const body=h('div',{class:'stack'},
+    h('div',{},h('label',{for:'new-name'},'Nome da pessoa'),nameIn),
+    h('p',{class:'hint',style:'margin:0'},slot
+      ?'Cria um bloco novo na planilha, com o mesmo formato dos outros e os dias em branco.'
+      :'Não encontrei espaço livre para um bloco novo nesta aba.'));
+  openModal('Adicionar pessoa',body,[
+    h('button',{class:'ghost',type:'button',onclick:closeModal},'Voltar'),
+    h('button',{class:'primary',type:'button',disabled:slot?null:'true',onclick:async()=>{
+      const nm=nameIn.value.trim();if(!nm)return;
+      if(S.blocks.some(b=>b.name.toLowerCase()===nm.toLowerCase())){closeModal();banner('warn','Já existe um bloco com esse nome.');return}
+      S.busy=true;paintStatus();
+      try{await createBlock(nm);closeModal();await load();banner('ok',nm+' foi adicionada à planilha.')}
+      catch(e){S.busy=false;closeModal();banner('bad',errText(e));paintAll()}
+    }},'Criar bloco')]);
+}
+
+/* ---------- eventos ---------- */
+$('date').addEventListener('input',paintAll);
+$('today').addEventListener('click',()=>{$('date').value=isoOf(new Date());paintAll()});
+$('yesterday').addEventListener('click',()=>{const d=new Date();d.setDate(d.getDate()-1);$('date').value=isoOf(d);paintAll()});
+$('all').addEventListener('click',()=>{S.blocks.filter(b=>b.name).forEach(b=>S.selected.add(b.id));paintChips();paintSummary();paintTable()});
+$('none').addEventListener('click',()=>{S.selected.clear();paintChips();paintSummary();paintTable()});
+FIELDS.forEach(f=>{$('f-'+f.k).addEventListener('input',paintSummary);$('c-'+f.k).addEventListener('change',paintSummary)});
+document.querySelectorAll('[data-now]').forEach(b=>b.addEventListener('click',()=>{
+  const d=new Date();$(b.dataset.now).value=pad(d.getHours())+':'+pad(d.getMinutes());paintSummary()}));
+$('go').addEventListener('click',openReview);
+$('reload').addEventListener('click',load);
+$('config').addEventListener('click',openConfig);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const HINTS={lancar:'Campo vazio não altera a planilha. Preencha só o que quer lançar agora.',faltou:'Escreve "Faltou" na coluna de chegada no galpão dos nomes marcados.',limpar:'Apaga os campos marcados dos nomes escolhidos, nesse dia. Você confere antes de apagar.'};
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  S.mode=b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  $('fields').hidden=S.mode!=='lancar';$('clear-opts').hidden=S.mode!=='limpar';
+  $('hint3').textContent=HINTS[S.mode];
+  paintSummary();
+}));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+  $('view-lancar').hidden=v!=='lancar';$('view-dicas').hidden=v!=='dicas';
+  $('banners').hidden=v!=='lancar';
+  document.querySelector('.bar').hidden=v!=='lancar';
+  window.scrollTo(0,0);
+}));
+
+/* ---------- início ---------- */
+$('date').value=isoOf(new Date());
+paintClients();paintAll();
+if(!S.url||!S.key){S.err={code:'no_config'};paintAll();openConfig()}else load();
+</script>
+</body>
+</html>
