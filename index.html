@@ -113,6 +113,20 @@ tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .actions{display:flex;gap:8px;justify-content:flex-end}
 .actions .ghost{height:48px;padding:0 18px}
 .stack{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;min-height:90px;font:inherit;color:inherit;resize:vertical}
+.photo-pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.photo-pick img{width:72px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.notes{display:flex;flex-direction:column;gap:10px}
+.note{background:var(--bg);border-radius:8px;padding:12px;display:flex;gap:12px;align-items:flex-start}
+.note .thumb{width:84px;height:84px;flex:none;border-radius:6px;background:var(--line);object-fit:cover;cursor:zoom-in}
+.note .meta{font-size:13px;color:var(--muted);margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note .meta b{color:var(--ink)}
+.note .tag{font:600 12px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+.note .tag.Ocorrência,.note .tag.Imprevisto{color:var(--bad);border-color:var(--bad)}
+.note .txt{white-space:pre-wrap;word-break:break-word}
+.note .del{margin-left:auto;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline}
+.mark{display:inline-block;margin-left:6px;font:600 11px/1 var(--mono);color:var(--wood);border:1px solid var(--wood);border-radius:4px;padding:2px 5px;cursor:pointer;background:none}
+.viewer{max-width:100%;max-height:75vh;display:block;margin:0 auto 12px;border-radius:6px}
 .stack label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
 </style>
 </head>
@@ -132,6 +146,7 @@ tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 
   <nav class="tabs" role="tablist" aria-label="Seções">
     <button class="tab" role="tab" type="button" data-view="lancar" aria-selected="true">Lançar</button>
+    <button class="tab" role="tab" type="button" data-view="registro" aria-selected="false">Registro</button>
     <button class="tab" role="tab" type="button" data-view="dicas" aria-selected="false">Dicas</button>
   </nav>
 
@@ -198,6 +213,33 @@ tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   </div></div>
   </main>
 
+  <main id="view-registro" hidden>
+  <div class="cols"><div class="colL">
+    <section class="step" aria-labelledby="h-rq">
+      <h2 id="h-rq"><span>Novo registro</span><span class="daylabel" id="reg-day"></span></h2>
+      <p class="hint" style="margin:0 0 12px">A data é a mesma da aba Lançar. Para outro dia, troque lá.</p>
+      <div class="stack" style="margin:0">
+        <div><label>Pessoa</label><div class="row" id="reg-people"></div></div>
+        <div><label>Tipo</label><div class="row" id="reg-types"></div></div>
+        <div><label for="reg-text">O que aconteceu</label><textarea id="reg-text" placeholder="Ex.: Chegou na obra da Louise, portão fechado, esperou 20 min."></textarea></div>
+        <div><label>Foto (opcional)</label>
+          <div class="photo-pick">
+            <label class="pill chk" style="cursor:pointer">📷 Tirar ou escolher foto<input type="file" id="reg-photo" accept="image/*" capture="environment" hidden></label>
+            <img id="reg-prev" alt="Foto escolhida" hidden>
+            <button class="mini" type="button" id="reg-nophoto" hidden>Remover foto</button>
+          </div></div>
+        <button class="primary" type="button" id="reg-save" disabled>Salvar registro</button>
+      </div>
+    </section>
+  </div>
+  <div class="colR">
+    <section class="step" aria-labelledby="h-rl">
+      <h2 id="h-rl"><span id="reg-list-title">Registros do dia</span><button class="mini" type="button" id="reg-reload">Atualizar</button></h2>
+      <div class="notes" id="reg-list"><span class="empty-msg">Carregando…</span></div>
+    </section>
+  </div></div>
+  </main>
+
   <main id="view-dicas" class="tips" hidden>
     <p class="lead">Em dúvida? Toque em um tema. Tudo que você lança vai direto para a planilha de frequência.</p>
 
@@ -236,6 +278,17 @@ tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 
     <details><summary>Lançar um dia que já passou</summary><div class="body">
       <p>Em <b>Quando</b>, toque em <b>Ontem</b> ou escolha a data no calendário. A tabela ao lado mostra o que já está na planilha naquele dia.</p>
+    </div></details>
+
+    <details><summary>Registrar foto ou acontecimento do dia</summary><div class="body">
+      <p>Abra a aba <b>Registro</b>. Escolha a pessoa e o tipo (Chegada no cliente, Ocorrência, Imprevisto ou Observação).</p>
+      <p>Escreva o que aconteceu e, se quiser, toque em <b>Tirar ou escolher foto</b>. Depois toque em <b>Salvar registro</b>.</p>
+      <p>A data é a mesma escolhida na aba Lançar. As fotos ficam no Google Drive, na pasta "Ponto - Fotos", e os textos na aba "Registros" da planilha.</p>
+    </div></details>
+
+    <details><summary>Ver os registros de alguém</summary><div class="body">
+      <p>Na tabela da aba Lançar, quem tem registro no dia ganha uma etiqueta com o número de registros ao lado do nome. Toque nela para abrir.</p>
+      <p>Na aba Registro, toque na foto para ver grande. Registro errado se apaga em <b>Apagar</b>.</p>
     </div></details>
 
     <details><summary>As cores da tabela</summary><div class="body">
@@ -291,8 +344,10 @@ const S={
   url:store.get('ponto.url',CONFIG.url), key:store.get('ponto.key',CONFIG.key), tab:store.get('ponto.tab',''),
   title:'', sheets:[], grid:[], blocks:[],
   selected:new Set(), loaded:false, busy:false, err:null, mode:'lancar',
-  clients:store.get('ponto.clients',[])
+  clients:store.get('ponto.clients',[]),
+  notes:[], notesDate:'', regPerson:'', regType:'Chegada no cliente', regPhoto:'', photoCache:{}
 };
+const TYPES=['Chegada no cliente','Ocorrência','Imprevisto','Observação'];
 
 /* ---------- utilidades ---------- */
 function h(tag,attrs,...kids){
@@ -365,6 +420,7 @@ async function load(){
     S.loaded=true;
   }catch(e){S.err=e;S.loaded=false}
   S.busy=false;paintAll();
+  if(S.loaded)loadNotes();
 }
 
 /* ---------- escrita ---------- */
@@ -491,7 +547,8 @@ function paintTable(){
     if(!b.name)continue;
     const row=b.days[day];
     const tr=h('tr',{class:S.selected.has(b.id)?'sel':''});
-    tr.append(h('td',{},b.name));
+    const nn=S.notes.filter(n=>n.person===b.name).length;
+    tr.append(h('td',{},b.name,nn?h('button',{class:'mark',type:'button',title:'Ver registros',onclick:()=>{S.regPerson=b.name;showView('registro')}},nn+(nn===1?' reg':' regs')):null));
     if(row==null){tr.append(h('td',{colspan:'4',class:'empty'},'Dia fora da planilha'))}
     else{
       tr.append(t(cell(row,b.col+2),true),t(cell(row,b.col+3)),
@@ -587,9 +644,9 @@ function openAddPerson(){
 }
 
 /* ---------- eventos ---------- */
-$('date').addEventListener('input',paintAll);
-$('today').addEventListener('click',()=>{$('date').value=isoOf(new Date());paintAll()});
-$('yesterday').addEventListener('click',()=>{const d=new Date();d.setDate(d.getDate()-1);$('date').value=isoOf(d);paintAll()});
+$('date').addEventListener('input',()=>{S.notes=[];S.notesDate='';paintAll();loadNotes()});
+$('today').addEventListener('click',()=>{$('date').value=isoOf(new Date());S.notes=[];paintAll();loadNotes()});
+$('yesterday').addEventListener('click',()=>{const d=new Date();d.setDate(d.getDate()-1);$('date').value=isoOf(d);S.notes=[];paintAll();loadNotes()});
 $('all').addEventListener('click',()=>{S.blocks.filter(b=>b.name).forEach(b=>S.selected.add(b.id));paintChips();paintSummary();paintTable()});
 $('none').addEventListener('click',()=>{S.selected.clear();paintChips();paintSummary();paintTable()});
 FIELDS.forEach(f=>{$('f-'+f.k).addEventListener('input',paintSummary);$('c-'+f.k).addEventListener('change',paintSummary)});
@@ -607,14 +664,81 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
   $('hint3').textContent=HINTS[S.mode];
   paintSummary();
 }));
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
-  const v=b.dataset.view;
-  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
-  $('view-lancar').hidden=v!=='lancar';$('view-dicas').hidden=v!=='dicas';
-  $('banners').hidden=v!=='lancar';
+function showView(v){
+  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-selected',x.dataset.view===v?'true':'false'));
+  ['lancar','registro','dicas'].forEach(k=>{$('view-'+k).hidden=k!==v});
+  $('banners').hidden=v==='dicas';
   document.querySelector('.bar').hidden=v!=='lancar';
+  if(v==='registro'){paintReg();if(S.notesDate!==$('date').value)loadNotes()}
   window.scrollTo(0,0);
-}));
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+/* ---------- registros do dia ---------- */
+async function loadNotes(){
+  const d=$('date').value;if(!d||!S.loaded)return;
+  try{const r=await api('notes',{date:d});S.notes=r.notes||[];S.notesDate=d}
+  catch(e){S.notes=[];S.notesDate='';if(!$('view-registro').hidden)banner('bad',errText(e))}
+  paintTable();paintReg();
+}
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{const max=1280,k=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.8))};
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'))};img.src=url;});
+}
+async function photoData(id){
+  if(S.photoCache[id])return S.photoCache[id];
+  const r=await api('photo',{id});S.photoCache[id]=r.data;return r.data;
+}
+function paintReg(){
+  const day=dayOf();
+  $('reg-day').textContent=day!=null?'Dia '+pad(day):'';
+  const pp=$('reg-people');pp.textContent='';
+  if(!S.loaded)pp.append(h('span',{class:'empty-msg'},'Carregando nomes…'));
+  S.blocks.filter(b=>b.name).forEach(b=>pp.append(h('button',{class:'pill',type:'button','aria-pressed':S.regPerson===b.name?'true':'false',onclick:()=>{S.regPerson=S.regPerson===b.name?'':b.name;paintReg()}},b.name)));
+  const tp=$('reg-types');tp.textContent='';
+  TYPES.forEach(t=>tp.append(h('button',{class:'pill',type:'button','aria-pressed':S.regType===t?'true':'false',onclick:()=>{S.regType=t;paintReg()}},t)));
+  const prev=$('reg-prev');prev.hidden=!S.regPhoto;if(S.regPhoto)prev.src=S.regPhoto;
+  $('reg-nophoto').hidden=!S.regPhoto;$('reg-nophoto').textContent='Remover foto';
+  $('reg-save').disabled=!S.loaded||S.busy||!S.regPerson||(!$('reg-text').value.trim()&&!S.regPhoto);
+  const list=$('reg-list');list.textContent='';
+  const who=S.regPerson;
+  $('reg-list-title').textContent='Registros do dia '+(day!=null?pad(day):'')+(who?' · '+who:'');
+  const items=S.notes.filter(n=>!who||n.person===who);
+  if(!items.length){list.append(h('span',{class:'empty-msg'},S.notesDate?'Nenhum registro'+(who?' de '+who:'')+' neste dia.':'Carregando…'));return}
+  items.forEach(n=>{
+    const thumb=n.photo?h('img',{class:'thumb',alt:'Foto de '+n.person}):null;
+    if(thumb){photoData(n.photo).then(d=>{thumb.src=d}).catch(()=>{thumb.alt='Foto indisponível'});
+      thumb.addEventListener('click',()=>{if(thumb.src)openModal('Foto · '+n.person,h('img',{class:'viewer',src:thumb.src,alt:'Foto de '+n.person}),[h('button',{class:'ghost',type:'button',onclick:closeModal},'Fechar')])})}
+    list.append(h('div',{class:'note'},thumb,h('div',{style:'flex:1;min-width:0'},
+      h('div',{class:'meta'},h('b',{},n.person),h('span',{class:'tag '+n.type},n.type),h('span',{},n.at),
+        h('button',{class:'del',type:'button',onclick:()=>openModal('Apagar registro?',h('p',{},'O texto sai da planilha. A foto continua guardada no Drive.'),[
+          h('button',{class:'ghost',type:'button',onclick:closeModal},'Voltar'),
+          h('button',{class:'primary',type:'button',onclick:async()=>{closeModal();try{await api('delNote',{id:n.id});await loadNotes()}catch(e){banner('bad',errText(e))}}},'Apagar')])},'Apagar')),
+      n.text?h('div',{class:'txt'},n.text):null)));
+  });
+}
+$('reg-text').addEventListener('input',paintReg);
+$('reg-photo').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{S.regPhoto=await shrink(f)}catch(x){banner('bad','Não consegui abrir essa foto.')}
+  e.target.value='';paintReg();
+});
+$('reg-nophoto').addEventListener('click',()=>{S.regPhoto='';paintReg()});
+$('reg-reload').addEventListener('click',loadNotes);
+$('reg-save').addEventListener('click',async()=>{
+  const btn=$('reg-save');btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    await api('addNote',{date:$('date').value,person:S.regPerson,type:S.regType,text:$('reg-text').value.trim(),photo:S.regPhoto||''});
+    $('reg-text').value='';S.regPhoto='';
+    banner('ok','Registro salvo para '+S.regPerson+'.');
+    await loadNotes();
+  }catch(e){banner('bad',errText(e))}
+  btn.textContent='Salvar registro';paintReg();
+});
 
 /* ---------- início ---------- */
 $('date').value=isoOf(new Date());
